@@ -2,6 +2,11 @@
 
 All notable changes to ¡ÓRALE! are documented here. Format: [version] - date - model(s). Every merged session MUST append an entry: version bump (minor for features, patch for fixes), bullet list of changes, deck size, and test status.
 
+## [2.0.1] - 2026-12-30 - OpenAI Astra 6.3
+### Fixed
+- Dialogue lines and story paragraphs now identify Mexican Spanish to screen readers. English translations retain the document language.
+- Data validation: PASS · Smoke: PASS · Deck: 968 cards (unchanged)
+
 ## [2.0.0] - 2026-07-12 - Claude Fable (Session 13, release audit + v2.0 GitHub release)
 ### Fixed
 - **Service worker update pinning** (release blocker, Claude Audit §2.1): `sw.js` served the app shell cache-first, so installed PWA users could never receive a new version — the cached HTML kept re-registering its own old `sw.js?v=`, and the version-aware cache retirement never triggered. The shell (navigations / `orale.html`) is now network-first with cache fallback; static assets remain cache-first. Offline behavior unchanged.
